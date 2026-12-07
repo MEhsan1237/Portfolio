@@ -8,6 +8,7 @@ import { mdxComponents } from '@/components/insights/MdxComponents'
 import { Container } from '@/components/layout/Container'
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs'
 import { JsonLd } from '@/components/shared/JsonLd'
+import { MotionPageEntrance } from '@/components/shared/MotionWrapper'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { siteConfig } from '@/config/site.config'
@@ -53,7 +54,8 @@ export default async function InsightArticlePage({ params }: InsightPageProps) {
   }
 
   return (
-    <article className="py-10 sm:py-16">
+    <MotionPageEntrance>
+      <article className="py-10 sm:py-16">
       <JsonLd data={buildInsightArticleJsonLd(post)} />
       <Container className="max-w-4xl">
         <Breadcrumbs
@@ -116,5 +118,6 @@ export default async function InsightArticlePage({ params }: InsightPageProps) {
         </div>
       </Container>
     </article>
+    </MotionPageEntrance>
   )
 }

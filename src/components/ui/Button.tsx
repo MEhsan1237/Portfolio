@@ -9,13 +9,13 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          'bg-[var(--accent-primary)] text-white shadow-[var(--shadow-glow)] hover:bg-[var(--accent-hover)]',
+          'bg-[var(--accent-primary)] text-white shadow-[var(--shadow-glow)] hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]',
         secondary:
-          'border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] hover:border-[var(--accent-border)]',
+          'border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:-translate-y-0.5 hover:bg-[var(--bg-elevated)] hover:border-[var(--accent-border)]',
         ghost:
           'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]',
         subtle:
-          'bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-border)] hover:bg-[var(--accent-primary)] hover:text-white',
+          'bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-border)] hover:-translate-y-0.5 hover:bg-[var(--accent-primary)] hover:text-white',
       },
       size: {
         sm: 'h-9 px-3.5 text-xs',

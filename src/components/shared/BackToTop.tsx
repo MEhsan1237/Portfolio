@@ -1,8 +1,9 @@
 'use client'
 
 import { ArrowUp } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
-import { cn } from '@/lib/cn'
+import { MOTION_EASING, MOTION_SPRINGS } from '@/lib/motion'
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false)
@@ -23,16 +24,26 @@ export function BackToTop() {
   }
 
   return (
-    <button
-      type="button"
-      onClick={scrollToTop}
-      aria-label="Back to top"
-      className={cn(
-        'fixed bottom-5 right-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--bg-surface)]/95 text-[var(--accent-primary)] shadow-[var(--shadow-card)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-primary)] hover:text-white cursor-pointer',
-        visible ? 'opacity-100 translate-y-0' : 'pointer-events-none opacity-0 translate-y-3',
-      )}
-    >
-      <ArrowUp className="h-4 w-4" />
-    </button>
+    <AnimatePresence>
+      {visible ? (
+        <motion.button
+          type="button"
+          onClick={scrollToTop}
+          aria-label="Back to top"
+          initial={{ opacity: 0, y: 14, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 14, scale: 0.9 }}
+          whileHover={{ y: -3 }}
+          whileTap={{ scale: 0.94 }}
+          transition={MOTION_SPRINGS.snappy}
+          className="group fixed bottom-5 right-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--bg-surface)]/95 text-[var(--accent-primary)] shadow-[var(--shadow-card)] backdrop-blur-md transition-colors duration-200 hover:bg-[var(--accent-primary)] hover:text-white cursor-pointer"
+        >
+          <ArrowUp
+            className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5"
+            style={{ transitionTimingFunction: `cubic-bezier(${MOTION_EASING.outExpo.join(',')})` }}
+          />
+        </motion.button>
+      ) : null}
+    </AnimatePresence>
   )
 }

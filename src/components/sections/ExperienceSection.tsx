@@ -1,6 +1,6 @@
 import { Briefcase, MapPin } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
-import { MotionReveal } from '@/components/shared/MotionWrapper'
+import { MotionReveal, MotionTimelineLine } from '@/components/shared/MotionWrapper'
 import { Badge } from '@/components/ui/Badge'
 import { Card, CardContent } from '@/components/ui/Card'
 import { SectionHeading } from '@/components/ui/SectionHeading'
@@ -21,7 +21,8 @@ export function ExperienceSection() {
           />
         </MotionReveal>
 
-        <div className="relative space-y-6 before:absolute before:left-[15px] before:top-2 before:bottom-2 before:w-px before:bg-[var(--border-strong)] sm:before:left-[19px]">
+        <div className="relative space-y-6">
+          <MotionTimelineLine className="absolute left-[15px] top-2 bottom-2 w-px bg-gradient-to-b from-[var(--accent-primary)] via-[var(--border-strong)] to-transparent sm:left-[19px]" />
           {experienceData.map((item, index) => (
             <MotionReveal key={item.id} delay={index * 0.05} className="relative pl-10 sm:pl-14 min-w-0">
               <span
@@ -33,7 +34,7 @@ export function ExperienceSection() {
                 ) : null}
               </span>
 
-              <Card>
+              <Card hoverable>
                 <CardContent className="p-5 sm:p-6">
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0">

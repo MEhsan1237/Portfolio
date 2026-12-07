@@ -1,7 +1,7 @@
 'use client'
 
 import { FileText, Menu, X } from 'lucide-react'
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
@@ -15,6 +15,7 @@ import { useActiveSection } from '@/hooks/useActiveSection'
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll'
 import { useSmoothScroll } from '@/hooks/useSmoothScroll'
 import { cn } from '@/lib/cn'
+import { MOTION_DURATIONS, MOTION_EASING, MOTION_SPRINGS } from '@/lib/motion'
 
 export function Navbar() {
   const pathname = usePathname()
@@ -117,7 +118,7 @@ export function Navbar() {
                 {isActive ? (
                   <motion.span
                     layoutId="active-nav-pill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    transition={MOTION_SPRINGS.snappy}
                     className="absolute inset-0 -z-10 rounded-lg bg-[var(--accent-soft)]"
                   />
                 ) : null}
@@ -151,74 +152,96 @@ export function Navbar() {
         </div>
       </Container>
 
-      {mobileOpen ? (
-        <div
-          id="mobile-nav-drawer"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-          className="fixed inset-0 z-50 lg:hidden"
-        >
+      <AnimatePresence>
+        {mobileOpen ? (
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
-            onClick={() => setMobileOpen(false)}
-          />
-          <div className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col border-l border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
-              <span className="font-display text-base font-bold text-[var(--text-primary)]">
-                Navigation
-              </span>
-              <button
-                ref={drawerCloseRef}
-                type="button"
-                onClick={() => setMobileOpen(false)}
-                aria-label="Close navigation menu"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] cursor-pointer"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <nav aria-label="Mobile links" className="mt-4 flex flex-1 flex-col gap-1.5 overflow-y-auto">
-              {primaryNavItems.map((item) => {
-                const isActive =
-                  (isHomePage && activeSection === item.id) ||
-                  (isProjectPage && item.id === 'projects')
-
-                return (
-                  <Link
-                    key={item.id}
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.id)}
-                    aria-current={isActive ? 'location' : undefined}
-                    className={cn(
-                      'flex min-h-[44px] items-center rounded-xl px-4 text-sm font-medium transition-colors',
-                      isActive
-                        ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)]'
-                        : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]',
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                )
-              })}
-            </nav>
-
-            <div className="mt-4 space-y-3 border-t border-[var(--border-subtle)] pt-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[var(--text-secondary)]">Theme</span>
-                <ThemeToggle />
+            id="mobile-nav-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            className="fixed inset-0 z-50 lg:hidden"
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: MOTION_DURATIONS.fast }}
+              className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+              onClick={() => setMobileOpen(false)}
+            />
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: MOTION_DURATIONS.base, ease: MOTION_EASING.outExpo }}
+              className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col border-l border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-2xl"
+            >
+              <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
+                <span className="font-display text-base font-bold text-[var(--text-primary)]">
+                  Navigation
+                </span>
+                <button
+                  ref={drawerCloseRef}
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] cursor-pointer transition-colors"
+                >
+                  <X className="h-5 w-5" />
+                </button>
               </div>
-              <Button asChild className="w-full" size="md">
-                <Link href={siteConfig.cv.previewRoute} onClick={() => setMobileOpen(false)}>
-                  <FileText className="h-4 w-4" />
-                  <span>View Resume / CV</span>
-                </Link>
-              </Button>
-            </div>
+
+              <nav aria-label="Mobile links" className="mt-4 flex flex-1 flex-col gap-1.5 overflow-y-auto">
+                {primaryNavItems.map((item, idx) => {
+                  const isActive =
+                    (isHomePage && activeSection === item.id) ||
+                    (isProjectPage && item.id === 'projects')
+
+                  return (
+                    <motion.div
+                      key={item.id}
+                      initial={{ opacity: 0, x: 14 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        delay: 0.04 + idx * 0.03,
+                        duration: MOTION_DURATIONS.fast,
+                        ease: MOTION_EASING.outExpo,
+                      }}
+                    >
+                      <Link
+                        href={item.href}
+                        onClick={(e) => handleNavClick(e, item.id)}
+                        aria-current={isActive ? 'location' : undefined}
+                        className={cn(
+                          'flex min-h-[44px] items-center rounded-xl px-4 text-sm font-medium transition-colors',
+                          isActive
+                            ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                            : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]',
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    </motion.div>
+                  )
+                })}
+              </nav>
+
+              <div className="mt-4 space-y-3 border-t border-[var(--border-subtle)] pt-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-[var(--text-secondary)]">Theme</span>
+                  <ThemeToggle />
+                </div>
+                <Button asChild className="w-full" size="md">
+                  <Link href={siteConfig.cv.previewRoute} onClick={() => setMobileOpen(false)}>
+                    <FileText className="h-4 w-4" />
+                    <span>View Resume / CV</span>
+                  </Link>
+                </Button>
+              </div>
+            </motion.div>
           </div>
-        </div>
-      ) : null}
+        ) : null}
+      </AnimatePresence>
     </header>
   )
 }

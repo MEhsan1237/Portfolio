@@ -1,9 +1,11 @@
 'use client'
 
 import { Maximize2 } from 'lucide-react'
+import { motion } from 'motion/react'
 import Image from 'next/image'
 import { useState } from 'react'
 import { Dialog, DialogContent } from '@/components/ui/Modal'
+import { MOTION_DURATIONS, MOTION_EASING } from '@/lib/motion'
 import type { ProjectScreenshot } from '@/types/project.types'
 
 export function ScreenshotGallery({ screenshots }: { screenshots: ProjectScreenshot[] }) {
@@ -15,8 +17,11 @@ export function ScreenshotGallery({ screenshots }: { screenshots: ProjectScreens
     <>
       <div className="grid grid-cols-1 gap-6">
         {screenshots.map((shot) => (
-          <figure
+          <motion.figure
             key={shot.src}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: MOTION_DURATIONS.base, ease: MOTION_EASING.outExpo }}
             className="group overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)]"
           >
             <div className="relative aspect-[16/9] w-full bg-[var(--bg-elevated)]">
@@ -41,7 +46,7 @@ export function ScreenshotGallery({ screenshots }: { screenshots: ProjectScreens
             <figcaption className="border-t border-[var(--border-subtle)] px-5 py-3 text-xs sm:text-sm text-[var(--text-secondary)]">
               {shot.caption}
             </figcaption>
-          </figure>
+          </motion.figure>
         ))}
       </div>
 

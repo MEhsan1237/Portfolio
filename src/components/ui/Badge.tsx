@@ -12,7 +12,7 @@ const badgeVariants = cva(
         accent:
           'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]',
         success:
-          'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+          'border-emerald-600/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300',
         outline:
           'border-[var(--border-strong)] bg-transparent text-[var(--text-primary)]',
       },

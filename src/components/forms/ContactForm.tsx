@@ -2,10 +2,12 @@
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { CheckCircle2, Loader2, Send } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Button } from '@/components/ui/Button'
 import { Input, Textarea } from '@/components/ui/Input'
+import { MOTION_DURATIONS, MOTION_EASING } from '@/lib/motion'
 import { contactSchema, type ContactFormValues } from '@/validations/contact.schema'
 
 export function ContactForm() {
@@ -160,24 +162,36 @@ export function ContactForm() {
         ) : null}
       </div>
 
-      {serverStatus.type === 'success' ? (
-        <div
-          role="status"
-          className="flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-sm text-emerald-700 dark:text-emerald-300"
-        >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-          <span>{serverStatus.message}</span>
-        </div>
-      ) : null}
+      <AnimatePresence mode="wait">
+        {serverStatus.type === 'success' ? (
+          <motion.div
+            key="contact-success"
+            role="status"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: MOTION_DURATIONS.fast, ease: MOTION_EASING.outExpo }}
+            className="flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-sm text-emerald-700 dark:text-emerald-300"
+          >
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>{serverStatus.message}</span>
+          </motion.div>
+        ) : null}
 
-      {serverStatus.type === 'error' ? (
-        <div
-          role="alert"
-          className="rounded-xl border border-red-500/30 bg-red-500/10 p-3.5 text-sm text-red-600 dark:text-red-400"
-        >
-          {serverStatus.message}
-        </div>
-      ) : null}
+        {serverStatus.type === 'error' ? (
+          <motion.div
+            key="contact-error"
+            role="alert"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: MOTION_DURATIONS.fast, ease: MOTION_EASING.outExpo }}
+            className="rounded-xl border border-red-500/30 bg-red-500/10 p-3.5 text-sm text-red-600 dark:text-red-400"
+          >
+            {serverStatus.message}
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       <Button type="submit" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">
         {isSubmitting ? (

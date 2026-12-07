@@ -10,7 +10,11 @@ import {
   Wrench,
 } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
-import { MotionReveal } from '@/components/shared/MotionWrapper'
+import {
+  MotionReveal,
+  MotionStaggerGroup,
+  MotionStaggerItem,
+} from '@/components/shared/MotionWrapper'
 import { Badge } from '@/components/ui/Badge'
 import { Card, CardContent, CardHeader } from '@/components/ui/Card'
 import { SectionHeading } from '@/components/ui/SectionHeading'
@@ -41,15 +45,18 @@ export function SkillsSection() {
           />
         </MotionReveal>
 
-        <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {skillGroupsData.map((group, index) => {
+        <MotionStaggerGroup
+          stagger={0.05}
+          className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3"
+        >
+          {skillGroupsData.map((group) => {
             const Icon = SKILL_ICONS[group.iconName]
             return (
-              <MotionReveal key={group.id} delay={index * 0.03} className="min-w-0">
-                <Card className="h-full">
+              <MotionStaggerItem key={group.id} className="min-w-0 h-full">
+                <Card className="group h-full transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-border)]">
                   <CardHeader>
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] transition-transform duration-200 group-hover:scale-110">
                         <Icon className="h-5 w-5" />
                       </div>
                       <div className="min-w-0">
@@ -66,7 +73,7 @@ export function SkillsSection() {
                     {group.skills.map((skill) => (
                       <div
                         key={skill.name}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/65 px-3 py-2"
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/65 px-3 py-2 transition-all duration-150 hover:translate-x-0.5 hover:border-[var(--accent-border)]"
                       >
                         <span className="text-xs sm:text-sm font-medium text-[var(--text-primary)]">
                           {skill.name}
@@ -78,10 +85,10 @@ export function SkillsSection() {
                     ))}
                   </CardContent>
                 </Card>
-              </MotionReveal>
+              </MotionStaggerItem>
             )
           })}
-        </div>
+        </MotionStaggerGroup>
       </Container>
     </section>
   )

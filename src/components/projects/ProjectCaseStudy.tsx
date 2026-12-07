@@ -20,6 +20,13 @@ import { ProjectCard } from '@/components/projects/ProjectCard'
 import { ScreenshotGallery } from '@/components/projects/ScreenshotGallery'
 import { GitHubIcon } from '@/components/shared/BrandIcons'
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs'
+import {
+  MotionBadgeItem,
+  MotionPageEntrance,
+  MotionReveal,
+  MotionStaggerGroup,
+  MotionStaggerItem,
+} from '@/components/shared/MotionWrapper'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardHeader } from '@/components/ui/Card'
@@ -43,8 +50,9 @@ export function ProjectCaseStudy({
   adjacent: { previous: Project | null; next: Project | null }
 }) {
   return (
-    <article className="py-10 sm:py-16">
-      <Container>
+    <MotionPageEntrance>
+      <article className="py-10 sm:py-16">
+        <Container>
         <Breadcrumbs
           items={[
             { label: 'Portfolio', href: '/' },
@@ -144,12 +152,14 @@ export function ProjectCaseStudy({
                 Technologies & Tools
               </h2>
             </CardHeader>
-            <CardContent className="flex flex-wrap gap-2">
-              {project.technologies.map((tech) => (
-                <Badge key={tech} variant="accent">
-                  {tech}
-                </Badge>
-              ))}
+            <CardContent>
+              <MotionStaggerGroup immediate stagger={0.035} className="flex flex-wrap gap-2">
+                {project.technologies.map((tech) => (
+                  <MotionBadgeItem key={tech}>
+                    <Badge variant="accent">{tech}</Badge>
+                  </MotionBadgeItem>
+                ))}
+              </MotionStaggerGroup>
             </CardContent>
           </Card>
         </div>
@@ -238,17 +248,18 @@ export function ProjectCaseStudy({
               </h2>
             </CardHeader>
             <CardContent>
-              <ul className="space-y-2.5">
-                {project.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
+              <MotionStaggerGroup stagger={0.04}>
+                <ul className="space-y-2.5">
+                  {project.features.map((feature) => (
+                    <MotionStaggerItem key={feature}>
+                      <li className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]" />
+                        <span>{feature}</span>
+                      </li>
+                    </MotionStaggerItem>
+                  ))}
+                </ul>
+              </MotionStaggerGroup>
             </CardContent>
           </Card>
 
@@ -560,32 +571,35 @@ export function ProjectCaseStudy({
 
         {/* Related Projects */}
         {relatedProjects.length > 0 ? (
-          <section
-            aria-labelledby="related-heading"
-            className="mt-14 border-t border-[var(--border-subtle)] pt-12"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-              <h2
-                id="related-heading"
-                className="font-display text-2xl font-bold text-[var(--text-primary)]"
-              >
-                Related Engineering Projects
-              </h2>
-              <Button asChild variant="secondary" size="sm">
-                <Link href="/#projects">
-                  <ArrowLeft className="h-4 w-4" />
-                  <span>Back to Portfolio</span>
-                </Link>
-              </Button>
-            </div>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {relatedProjects.map((related) => (
-                <ProjectCard key={related.slug} project={related} />
-              ))}
-            </div>
-          </section>
+          <MotionReveal>
+            <section
+              aria-labelledby="related-heading"
+              className="mt-14 border-t border-[var(--border-subtle)] pt-12"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+                <h2
+                  id="related-heading"
+                  className="font-display text-2xl font-bold text-[var(--text-primary)]"
+                >
+                  Related Engineering Projects
+                </h2>
+                <Button asChild variant="secondary" size="sm">
+                  <Link href="/#projects">
+                    <ArrowLeft className="h-4 w-4" />
+                    <span>Back to Portfolio</span>
+                  </Link>
+                </Button>
+              </div>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {relatedProjects.map((related) => (
+                  <ProjectCard key={related.slug} project={related} />
+                ))}
+              </div>
+            </section>
+          </MotionReveal>
         ) : null}
       </Container>
     </article>
+    </MotionPageEntrance>
   )
 }

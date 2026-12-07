@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: 'http://127.0.0.1:3107',
+    baseURL: 'http://127.0.0.1:3301',
     trace: 'on-first-retry',
   },
   projects: [
@@ -26,8 +26,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'node node_modules/next/dist/bin/next start -p 3107',
-    url: 'http://127.0.0.1:3107',
+    command: 'node node_modules/next/dist/bin/next start -p 3301',
+    url: 'http://127.0.0.1:3301',
     reuseExistingServer: false,
     timeout: 120 * 1000,
   },

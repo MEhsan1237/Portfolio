@@ -18,7 +18,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const preview = project.screenshots[0]
 
   return (
-    <Card hoverable className="flex h-full flex-col overflow-hidden">
+    <Card hoverable className="group flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
         {preview ? (
           <Image
@@ -26,7 +26,7 @@ export function ProjectCard({ project }: { project: Project }) {
             alt={preview.alt}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover transition-transform duration-500 hover:scale-[1.03]"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         ) : null}
         <div className="absolute left-3 right-3 top-3 flex flex-wrap items-center justify-between gap-1.5">
@@ -76,10 +76,10 @@ export function ProjectCard({ project }: { project: Project }) {
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4 mt-5">
           <div className="flex items-center gap-1.5">
-            <Button asChild variant="primary" size="sm">
+            <Button asChild variant="primary" size="sm" className="group/btn">
               <Link href={`/projects/${project.slug}`}>
                 <span>View Details</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
               </Link>
             </Button>
             <ProjectPreviewModal project={project} />

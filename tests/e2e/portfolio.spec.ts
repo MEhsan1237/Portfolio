@@ -147,4 +147,13 @@ test.describe('Portfolio Hybrid Architecture, SEO, A11y & Responsive Overflow', 
     expect(sitemapRes.status()).toBe(200)
     expect(robotsRes.status()).toBe(200)
   })
+
+  test('respects prefers-reduced-motion without hiding content or breaking navigation', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.locator('#projects')).toBeAttached()
+  })
 })

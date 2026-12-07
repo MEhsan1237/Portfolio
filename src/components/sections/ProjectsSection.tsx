@@ -1,7 +1,7 @@
 'use client'
 
 import { Search, X } from 'lucide-react'
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useMemo, useState } from 'react'
 import { Container } from '@/components/layout/Container'
 import { ProjectCard } from '@/components/projects/ProjectCard'
@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/Input'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { projectsData } from '@/data/projects.data'
 import { cn } from '@/lib/cn'
+import { MOTION_DURATIONS, MOTION_EASING } from '@/lib/motion'
 import type { ProjectCategory } from '@/types/project.types'
 
 const FILTERS: { value: ProjectCategory; label: string }[] = [
@@ -114,22 +115,41 @@ export function ProjectsSection() {
         </div>
 
         {filteredProjects.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: MOTION_DURATIONS.fast, ease: MOTION_EASING.outExpo }}
+            className="mt-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center"
+          >
             <p className="font-display text-base font-semibold text-[var(--text-primary)]">
               No projects match &ldquo;{searchQuery}&rdquo;
             </p>
             <p className="mt-1 text-sm text-[var(--text-secondary)]">
               Try searching for Flutter, Next.js, Node.js, Firebase, or reset the filter.
             </p>
-          </div>
+          </motion.div>
         ) : (
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project, index) => (
-              <MotionReveal key={project.slug} delay={index * 0.04} className="min-w-0">
-                <ProjectCard project={project} />
-              </MotionReveal>
-            ))}
-          </div>
+          <motion.div layout className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <AnimatePresence mode="popLayout">
+              {filteredProjects.map((project, index) => (
+                <motion.div
+                  key={project.slug}
+                  layout
+                  initial={{ opacity: 0, y: 14, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.14 } }}
+                  transition={{
+                    duration: MOTION_DURATIONS.base,
+                    delay: Math.min(index * 0.04, 0.16),
+                    ease: MOTION_EASING.outExpo,
+                  }}
+                  className="min-w-0"
+                >
+                  <ProjectCard project={project} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
         )}
       </Container>
     </section>

@@ -172,7 +172,7 @@ export function CommandPalette() {
       <DialogPrimitive.Trigger asChild>
         <button
           type="button"
-          aria-label="Open command palette (Ctrl+K)"
+          aria-label="Quick Jump Ctrl K"
           className="hidden sm:inline-flex h-9 items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 text-xs text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
         >
           <Command className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
