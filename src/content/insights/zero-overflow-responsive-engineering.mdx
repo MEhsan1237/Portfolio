@@ -1,0 +1,21 @@
+---
+title: "Eliminating Horizontal Overflow Across 320px Mobile to 4K Displays"
+excerpt: "Practical CSS Grid, Flex min-w-0, and overflow-x: clip patterns that prevent layout blowouts on small screens without breaking sticky headers."
+publishedAt: "2026-01-10"
+category: "Frontend & UI"
+readTime: "4 min read"
+tags: ["CSS", "Tailwind", "Responsive Design", "Playwright"]
+featured: true
+---
+
+## Why `overflow-x: hidden` Breaks Sticky Navigation
+
+One of the most common fixes developers reach for—`body { overflow-x: hidden }`—silently breaks `position: sticky` inside descendants in many browser rendering paths.
+
+Using **`overflow-x: clip`** on `html, body` clips horizontal paint overflow while keeping sticky headers and sidebars working reliably.
+
+## The Three Rules of Zero-Overflow Layouts
+
+1. **Always add `min-w-0` on Flex & Grid Children**: By default, grid and flex items have `min-width: auto`, meaning a single long URL or `<pre>` block forces the entire column wider than `320px`.
+2. **Confine Scroll Inside Code & Schema Blocks**: Wrap `<pre>` and data tables in `w-full max-w-full overflow-x-auto` so only the block scrolls, never the whole document.
+3. **Automate It in Playwright**: Assert `document.documentElement.scrollWidth <= window.innerWidth` across `320px`, `375px`, `768px`, and `1440px` in CI so regressions never ship.

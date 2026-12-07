@@ -1,0 +1,26 @@
+---
+title: "Hybrid Next.js Portfolio Architecture: SPA Flow + Dynamic Case Studies"
+excerpt: "Combining smooth single-page section navigation with SEO-indexed dynamic project pages using Next.js App Router and IntersectionObserver."
+publishedAt: "2026-01-28"
+category: "Full-Stack Web"
+readTime: "5 min read"
+tags: ["Next.js", "App Router", "SEO", "TypeScript"]
+featured: true
+---
+
+## The Trade-Off Between Single-Page & Multi-Page Portfolios
+
+Recruiters love scrolling through a cohesive single-page portfolio (`Home → About → Skills → Projects → Contact`) without waiting for full page reloads. However, cramming deep architectural case studies, database schemas, and screenshots into modals hurts shareability and search engine indexing.
+
+The **Hybrid Architecture** solves both:
+
+1. **Main `/` Route as a Smooth SPA**: Uses semantic `<section id="...">` landmarks, `scroll-margin-top` offsets for sticky headers, and `IntersectionObserver` scroll-spy to highlight the active nav item.
+2. **Dedicated `/projects/[slug]` Routes**: Statically pre-rendered via `generateStaticParams` with unique `generateMetadata`, Open Graph images, and `SoftwareApplication` JSON-LD schema.
+
+## Avoiding History Spam During Scroll
+
+Updating `window.history.pushState` on every passive scroll event breaks the browser Back button. Instead:
+
+- Passive scrolling updates local active-section state only.
+- Explicit navigation clicks call `history.pushState(null, '', '#projects')` so Back/Forward moves meaningfully between sections the user actually jumped to.
+- Respect `prefers-reduced-motion: reduce` by falling back from `smooth` to `auto` scrolling.

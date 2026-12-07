@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0B10"/>
+      <stop offset="100%" stop-color="#17152B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="28" fill="url(#bg)"/>
+  <circle cx="960" cy="140" r="220" fill="#7C3AED" fill-opacity="0.14"/>
+  <rect x="64" y="56" width="1072" height="608" rx="20" fill="#13131A" stroke="#2D2B42" stroke-width="2"/>
+  <rect x="104" y="100" width="320" height="520" rx="28" fill="#1B1B26" stroke="#3B3857" stroke-width="2"/>
+  <rect x="128" y="132" width="272" height="320" rx="16" fill="#0F172A"/>
+  <path d="M164 380 C210 310, 260 350, 310 250 C340 190, 360 210, 375 180" stroke="url(#accent)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="164" cy="380" r="10" fill="#3B82F6"/>
+  <circle cx="310" cy="250" r="12" fill="#A855F7"/>
+  <circle cx="375" cy="180" r="10" fill="#22C55E"/>
+  <rect x="128" y="472" width="272" height="56" rx="12" fill="#232334"/>
+  <rect x="148" y="490" width="130" height="10" rx="5" fill="#E4E4F0"/>
+  <rect x="148" y="508" width="90" height="8" rx="4" fill="#8B8BA7"/>
+  <rect x="128" y="544" width="272" height="48" rx="12" fill="url(#accent)"/>
+  <rect x="472" y="108" width="616" height="236" rx="18" fill="#181824" stroke="#2D2B42" stroke-width="1.5"/>
+  <text x="508" y="164" fill="#F4F4F8" font-family="system-ui, sans-serif" font-size="30" font-weight="700">School Van Tracking System</text>
+  <text x="508" y="206" fill="#A1A1B5" font-family="system-ui, sans-serif" font-size="18">Live GPS Telemetry · Geofence Alerts · Parent &amp; Driver Portals</text>
+  <rect x="508" y="242" width="144" height="38" rx="10" fill="#7C3AED" fill-opacity="0.22" stroke="#A855F7"/>
+  <text x="536" y="266" fill="#DDD6FE" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Flutter + Dart</text>
+  <rect x="668" y="242" width="132" height="38" rx="10" fill="#3B82F6" fill-opacity="0.2" stroke="#60A5FA"/>
+  <text x="698" y="266" fill="#DBEAFE" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Firebase</text>
+  <rect x="816" y="242" width="184" height="38" rx="10" fill="#232334"/>
+  <text x="840" y="266" fill="#E4E4F0" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Clean Architecture</text>
+  <rect x="472" y="372" width="296" height="248" rx="18" fill="#181824" stroke="#2D2B42" stroke-width="1.5"/>
+  <rect x="792" y="372" width="296" height="248" rx="18" fill="#181824" stroke="#2D2B42" stroke-width="1.5"/>
+  <text x="504" y="424" fill="#A855F7" font-family="monospace" font-size="16">ETA: 4 MINS AWAY</text>
+  <rect x="504" y="452" width="220" height="14" rx="7" fill="#2C2C3E"/>
+  <rect x="504" y="482" width="170" height="14" rx="7" fill="#2C2C3E"/>
+  <rect x="504" y="512" width="196" height="14" rx="7" fill="#2C2C3E"/>
+  <text x="824" y="424" fill="#22C55E" font-family="monospace" font-size="16">BOARDING VERIFIED</text>
+  <rect x="824" y="452" width="220" height="14" rx="7" fill="#2C2C3E"/>
+  <rect x="824" y="482" width="180" height="14" rx="7" fill="#2C2C3E"/>
+  <rect x="824" y="512" width="150" height="14" rx="7" fill="#2C2C3E"/>
+</svg>

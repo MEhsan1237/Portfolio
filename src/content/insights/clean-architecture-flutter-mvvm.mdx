@@ -1,0 +1,60 @@
+---
+title: "Clean Architecture & MVVM in Production Flutter Apps"
+excerpt: "How separating Presentation, Domain, and Data layers eliminates widget spaghetti and keeps real-time GPS and Firebase apps testable."
+publishedAt: "2026-02-14"
+category: "Mobile Architecture"
+readTime: "6 min read"
+tags: ["Flutter", "Dart", "Clean Architecture", "MVVM"]
+featured: true
+---
+
+## Why UI-Coupled Flutter Code Breaks Down
+
+When a Flutter project starts small, calling Firebase or `http` directly inside a `StatefulWidget` feels fast. Six months later, changing an API response or adding offline caching forces edits across dozens of screens.
+
+Applying **Clean Architecture** alongside **MVVM** gives every feature predictable boundaries:
+
+- **Presentation Layer (`Widgets` + `ViewModel`)**: Holds UI state (`loading`, `data`, `error`) and never imports HTTP clients or database SDKs.
+- **Domain Layer (`Entities` + `UseCases` + `Repository Contracts`)**: Pure Dart with zero Flutter imports. This makes business logic fast to unit-test in milliseconds.
+- **Data Layer (`Repositories` + `DataSources` + `DTOs`)**: Adapts REST, Firestore, or local cache models into clean Domain entities.
+
+## Keeping ViewModels Lean
+
+A ViewModel should orchestrate use cases—not contain raw JSON parsing or map math:
+
+```dart
+class TripTrackingViewModel extends ChangeNotifier {
+  TripTrackingViewModel(this._streamVanLocation);
+
+  final StreamVanLocationUseCase _streamVanLocation;
+  VanLocation? currentLocation;
+  String? errorMessage;
+
+  StreamSubscription<VanLocation>? _sub;
+
+  void startTracking(String vanId) {
+    _sub?.cancel();
+    _sub = _streamVanLocation(vanId).listen(
+      (location) {
+        currentLocation = location;
+        errorMessage = null;
+        notifyListeners();
+      },
+      onError: (_) {
+        errorMessage = 'Unable to sync live location';
+        notifyListeners();
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    super.dispose();
+  }
+}
+```
+
+## Key Takeaway
+
+When your Domain layer depends only on interfaces, swapping a REST backend for Firebase or mocking GPS streams in automated tests takes minutes instead of a rewrite.
